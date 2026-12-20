@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Route Weather</title>
+<title>Weather or Not</title>
 <meta name="claude:search" content="A road-trip weather map. Enter a starting point, a destination and a departure time, and the page draws the driving route on a map, colored by the forecast conditions you will meet on each stretch, with markers showing temperature, rain or snow chance, wind and active weather alerts at the time you'd reach each point. Similar to a route weather planner or drive forecast.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
@@ -75,7 +75,7 @@ h2{font-size:18px;margin:16px 0 8px}
 <body>
 <div id="app">
  <section id="controls">
-  <h1>Route Weather</h1>
+  <h1>Weather or Not</h1>
   <p>See the forecast for each stretch of your drive, timed to when you'll actually be there.</p>
   <form id="f">
    <label for="from">From
@@ -140,7 +140,7 @@ $('legend').innerHTML=Object.keys(COL).map(k=>`<span style="--c:${COL[k]}"><i></
 
 /* ---------- map ---------- */
 const map=L.map('map',{zoomControl:true}).setView([37.8,-96],4);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/">CARTO</a>'}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, USGS, NGA, OpenStreetMap contributors'}).addTo(map);
 const layer=L.layerGroup().addTo(map);
 const markers=[];
 
